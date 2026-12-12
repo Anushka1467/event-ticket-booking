@@ -26,9 +26,7 @@ public class AuthService {
 
     public AuthResponse register(RegisterRequest request) {
 
-        String email = request.getEmail()
-                .trim()
-                .toLowerCase(Locale.ROOT);
+        String email = normalizeEmail(request.getEmail());
 
         if (userRepository.existsByEmail(email)) {
             throw new DuplicateResourceException(
@@ -50,9 +48,7 @@ public class AuthService {
 
     public AuthResponse login(LoginRequest request) {
 
-        String email = request.getEmail()
-                .trim()
-                .toLowerCase(Locale.ROOT);
+        String email = normalizeEmail(request.getEmail());
 
         User user = userRepository.findByEmail(email)
                 .orElseThrow(() -> new UnauthorizedException(
@@ -68,6 +64,10 @@ public class AuthService {
         }
 
         return buildAuthResponse(user);
+    }
+
+    private String normalizeEmail(String email) {
+        return email.trim().toLowerCase(Locale.ROOT);
     }
 
     private AuthResponse buildAuthResponse(User user) {
