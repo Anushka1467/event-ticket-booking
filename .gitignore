@@ -31,3 +31,15 @@ build/
 
 ### VS Code ###
 .vscode/
+### Frontend ###
+node_modules/
+dist/
+
+### Environment Variables and Secrets ###
+.env
+.env.*
+!.env.example
+application-local.properties
+
+### Logs ###
+*.log
